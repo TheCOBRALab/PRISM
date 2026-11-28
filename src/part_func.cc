@@ -12,7 +12,7 @@
 
 #define debug 0
 
-W_final_pf::W_final_pf(std::string &seq, std::string &MFE_structure,SHAPEData &ShapeData, bool pk_free,bool pk_only, int dangle, double energy, int num_samples, bool print_samples, bool PSplot, double gamma)
+W_final_pf::W_final_pf(std::string &seq, std::string &MFE_structure,SHAPEData &ShapeData, bool pk_free,bool pk_only, int dangle, double energy, int num_samples, bool print_samples, bool PSplot, double gamma, int seed)
     : exp_params_(vrna_exp_params(NULL)) {
     this->seq = seq;
     this->MFE_structure = MFE_structure;
@@ -25,7 +25,7 @@ W_final_pf::W_final_pf(std::string &seq, std::string &MFE_structure,SHAPEData &S
     this->gamma = gamma;
     this->ShapeData = &ShapeData;
     this->MFE_en = energy;
-    // srand(time(NULL));
+    seed != -1 ? vrna_init_rand(seed) : vrna_init_rand();
 
     make_pair_matrix();
     exp_params_->model_details.dangles = dangle;

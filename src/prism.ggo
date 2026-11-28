@@ -66,6 +66,10 @@ option "level" L
     "Print the level 6 RNA shape along with the default (Default is 5)"
     flag off
 
+option "seed" -
+    "Give the seed for the random number generator (default is randomly picked by vrna_init_rand)"
+    int default="-1" optional
+
 option "simple" -
     "Print the simplest representation of the structures (least crossing base pairs) for MFE, MEA, and centroid"
     flag off

@@ -53,7 +53,7 @@ class W_final_pf {
     std::unordered_map<std::string, int> structures;
     double gamma;
 
-    W_final_pf(std::string &seq, std::string &MFE_structure,SHAPEData &ShapeData, bool pk_free, bool pk_only, int dangle, double energy, int num_samples, bool print_samples, bool PSplot, double gamma);
+    W_final_pf(std::string &seq, std::string &MFE_structure,SHAPEData &ShapeData, bool pk_free, bool pk_only, int dangle, double energy, int num_samples, bool print_samples, bool PSplot, double gamma, int seed);
     // constructor for the restricted mfe case
 
     ~W_final_pf();

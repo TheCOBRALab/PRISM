@@ -192,8 +192,8 @@ std::string hfold(std::string seq, std::string res, pf_t &energy, sparse_tree &t
 }
 
 std::string hfold_pf(std::string &seq, std::string &final_structure, pf_t &energy, std::string &MEA_structure, pf_t &MEA, std::string &centroid_structure, std::vector<std::pair<std::string,double>> &fatgraphs,std::vector<std::pair<std::string,double>> &fatgraphsSix,pf_t &distance, pf_t &frequency, pf_t &diversity, int &num_fatgraphs, sparse_tree &tree, SHAPEData &ShapeData, bool pk_free,bool pk_only, int dangles, double min_en,
-                     int num_samples, bool print_samples, bool PSplot, double gamma) {
-    W_final_pf min_fold(seq, final_structure,ShapeData, pk_free,pk_only, dangles, min_en, num_samples,print_samples, PSplot, gamma);
+                     int num_samples, bool print_samples, bool PSplot, double gamma, unsigned int seed) {
+    W_final_pf min_fold(seq, final_structure,ShapeData, pk_free,pk_only, dangles, min_en, num_samples,print_samples, PSplot, gamma,seed);
     energy = min_fold.hfold_pf(tree);
     std::string structure = min_fold.structure;
     MEA = min_fold.hfold_MEA(tree);
@@ -479,7 +479,7 @@ int main(int argc, char *argv[]) {
             std::string structure = hotspot_list[i].get_structure();
             sparse_tree tree(structure, n);
             std::string final_structure = hfold(current.sequence, structure, energy, tree,ShapeData, pk_free, pk_only, dangles);
-            std::string final_structure_pf = hfold_pf(current.sequence, final_structure, energy_pf,MEA_structure,MEA,centroid_structure,fatgraphs[i],fatgraphsSix[i],distance,frequency, diversity,num_fatgraph, tree,ShapeData, pk_free,pk_only, dangles, energy, num_samples, print_samples, PSplot, gamma);
+            std::string final_structure_pf = hfold_pf(current.sequence, final_structure, energy_pf,MEA_structure,MEA,centroid_structure,fatgraphs[i],fatgraphsSix[i],distance,frequency, diversity,num_fatgraph, tree,ShapeData, pk_free,pk_only, dangles, energy, num_samples, print_samples, PSplot, gamma,args_info.seed_arg);
             if (!args_info.input_structure_given && energy > 0.0) {
                 energy = 0.0;
                 energy_pf = 0.0;

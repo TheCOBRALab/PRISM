@@ -77,6 +77,9 @@ struct args_info
   const char *fatgraph_help; /**< @brief Give the number of fatgraphs outputted, along with their frequencies (default 1) help description.  */
   int level_flag;	/**< @brief Print the level 6 RNA shape along with the default (Default is 5) (default=off).  */
   const char *level_help; /**< @brief Print the level 6 RNA shape along with the default (Default is 5) help description.  */
+  int seed_arg;	/**< @brief Give the seed for the random number generator (default is randomly picked by vrna_init_rand) (default='-1').  */
+  char * seed_orig;	/**< @brief Give the seed for the random number generator (default is randomly picked by vrna_init_rand) original value given at command line.  */
+  const char *seed_help; /**< @brief Give the seed for the random number generator (default is randomly picked by vrna_init_rand) help description.  */
   int simple_flag;	/**< @brief Print the simplest representation of the structures (least crossing base pairs) for MFE, MEA, and centroid (default=off).  */
   const char *simple_help; /**< @brief Print the simplest representation of the structures (least crossing base pairs) for MFE, MEA, and centroid help description.  */
   int noConv_flag;	/**< @brief Do not convert DNA into RNA. This will use the Matthews 2004 parameters for DNA (default=off).  */
@@ -100,6 +103,7 @@ struct args_info
   unsigned int shape_given ;	/**< @brief Whether shape was given.  */
   unsigned int fatgraph_given ;	/**< @brief Whether fatgraph was given.  */
   unsigned int level_given ;	/**< @brief Whether level was given.  */
+  unsigned int seed_given ;	/**< @brief Whether seed was given.  */
   unsigned int simple_given ;	/**< @brief Whether simple was given.  */
   unsigned int noConv_given ;	/**< @brief Whether noConv was given.  */
   unsigned int noPS_given ;	/**< @brief Whether noPS was given.  */

@@ -217,3 +217,12 @@ typedef void (*vrna_log_cb_f)(vrna_log_event_t  *event,
  *  @return   A random number in range [0..1]
  */
 double vrna_urn(void);
+
+
+void vrna_init_rand();
+
+void vrna_init_rand(unsigned int seed);
+
+void vrna_init_rand_seed(unsigned int seed);
+
+inline uint32_t rj_mix(uint32_t a, uint32_t b, uint32_t c);
